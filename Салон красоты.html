@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Салон красоты</title>
+<meta name="claude:search" content="Тёмный одностраничный сайт салона красоты с анимированными 3D-ножницами и 3D-бритвой. Есть список услуг и кнопка записи по телефону.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c090d;--wine:#3a1426;--card:#dedad3;--text:#efeae3;--muted:#b3a8b0;--gold:#d4b483;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;gap:10px;padding:calc(16px + env(safe-area-inset-top,0px)) 5vw 24px;background:linear-gradient(var(--bg) 30%,transparent)}
+button{font:600 15px Manrope,system-ui,sans-serif;cursor:pointer;border-radius:40px;padding:12px 26px;border:1px solid #d4b48377;background:#ffffff08;color:var(--text);transition:.25s}
+button.main{background:linear-gradient(120deg,#f0dcb4,#b8915a);color:#1a1216;border:0}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 30px #d4b48344}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:70px 5vw 50px;position:relative;}
+.hero .stage{width:100%;height:62vh;min-height:340px}
+.title{animation:rise 1.2s 1.4s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+h1{font-size:clamp(54px,11vw,140px);background:linear-gradient(100deg,#fff 20%,var(--gold) 50%,#fff 80%);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding-bottom:12px}
+@keyframes shine{to{background-position:-200%}}
+.hero p{color:var(--muted);font-size:18px}
+section{padding:90px 5vw;max-width:1100px;margin:auto}
+h2{font-size:clamp(48px,8vw,90px);text-align:center}
+#razor{height:420px;margin:10px 0 30px;background:radial-gradient(ellipse,var(--wine),transparent 65%)}
+.list{background:var(--card);color:#1d171b;border-radius:200px 200px 16px 16px;padding:90px clamp(16px,6vw,80px) 40px}
+.item{display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;text-align:left;border:0;border-bottom:1px solid #1d171b26;border-radius:0;background:none;color:inherit;padding:24px 8px}
+.item:hover{transform:none;box-shadow:none;background:#fff8;padding-left:20px}
+.item h3{font-size:32px;font-weight:600}
+.item span{display:block;font-weight:400;color:#554c52;margin-top:4px}
+.item i{font-style:normal;border:1px solid #1d171b55;border-radius:30px;padding:6px 16px;font-size:14px}
+footer{text-align:center;padding:30px 5vw 60px;color:var(--muted)}
+dialog{margin:auto;border:1px solid var(--gold);border-radius:180px 180px 20px 20px;background:var(--card);color:#1d171b;padding:80px 30px 30px;text-align:center;width:min(360px,90vw)}
+dialog::backdrop{background:#000c}
+dialog h3{font-size:36px}
+#phone{display:block;font-size:24px;margin:16px 0;color:inherit}
+dialog button{color:inherit}
+@media(max-width:600px){#razor{height:300px}.item i{display:none}}
+#bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.aura{position:fixed;inset:-30%;z-index:-3;pointer-events:none;background:radial-gradient(circle at 25% 30%,#7a1f4d88,transparent 32%),radial-gradient(circle at 75% 60%,#3d237588,transparent 34%),radial-gradient(circle at 50% 85%,#8a622e66,transparent 30%);animation:aura 14s ease-in-out infinite alternate}
+@keyframes aura{to{transform:rotate(25deg) scale(1.2)}}
+</style>
+</head>
+<body>
+<div class="aura"></div>
+<div id="bg" aria-hidden="true"></div>
+<header>
+<button id="toServices">Услуги</button>
+<button class="main" data-book="Запись">Записаться</button>
+</header>
+<div class="hero">
+<div class="stage" id="scissors" aria-label="3D-ножницы"></div>
+<div class="title">
+<h1>Салон красоты</h1>
+<p>Стрижки, окрашивание и уход</p>
+</div>
+</div>
+<section id="services">
+<h2>Услуги</h2>
+<div class="stage" id="razor" aria-label="3D-бритва"></div>
+<div class="list">
+<button class="item" data-book="Женская стрижка"><div><h3>Женская стрижка</h3><span>Форма под ваш тип волос и лица</span></div><i>Записаться</i></button>
+<button class="item" data-book="Мужская стрижка"><div><h3>Мужская стрижка</h3><span>Классика, фейд, машинка и ножницы</span></div><i>Записаться</i></button>
+<button class="item" data-book="Борода и бритьё"><div><h3>Борода и бритьё</h3><span>Оформление контура опасной бритвой</span></div><i>Записаться</i></button>
+<button class="item" data-book="Окрашивание"><div><h3>Окрашивание</h3><span>Один тон, мелирование, тонирование</span></div><i>Записаться</i></button>
+<button class="item" data-book="Укладка"><div><h3>Укладка</h3><span>На каждый день или к празднику</span></div><i>Записаться</i></button>
+</div>
+</section>
+<footer>Салон красоты</footer>
+<dialog id="dlg">
+<h3 id="what">Запись</h3>
+<a id="phone"></a>
+<form method="dialog"><button>Закрыть</button></form>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// НОМЕР ТЕЛЕФОНА: впишите сюда, например '+7 700 000 00 00'
+const PHONE='';
+const $=id=>document.getElementById(id);
+if(PHONE){$('phone').textContent=PHONE;$('phone').href='tel:'+PHONE.replace(/[^+\d]/g,'')}
+else $('phone').textContent='Номер скоро появится';
+document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{$('what').textContent=b.dataset.book;$('dlg').showModal()});
+$('toServices').onclick=()=>$('services').scrollIntoView();
+
+function start(){
+const T=THREE;
+const c=document.createElement('canvas');c.width=512;c.height=256;
+const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
+gr.addColorStop(0,'#fff');gr.addColorStop(.45,'#77707f');gr.addColorStop(.6,'#1c1822');gr.addColorStop(1,'#a88c66');
+g.fillStyle=gr;g.fillRect(0,0,512,256);g.fillStyle='#fff';[40,210,390].forEach(x=>g.fillRect(x,20,38,150));
+const env=new T.CanvasTexture(c);env.mapping=T.EquirectangularReflectionMapping;
+const mat=(color,rough)=>new T.MeshStandardMaterial({color,metalness:1,roughness:rough,envMap:env});
+const steel=mat(0xe4e6ea,.18),gold=mat(0xc6a87c,.28),dark=mat(0x55505c,.35);
+const extrude=(pts,m,d=.1)=>{const s=new T.Shape();s.moveTo(...pts[0]);pts.slice(1).forEach(p=>p.length>2?s.quadraticCurveTo(...p):s.lineTo(...p));
+const geo=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:3});geo.translate(0,0,-d/2);return new T.Mesh(geo,m)};
+
+function scene(id,model,dist,animate){
+ const el=$(id),r=new T.WebGLRenderer({antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;el.appendChild(r.domElement);
+ const s=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50),l=new T.DirectionalLight(0xffffff,.8);
+ l.position.set(3,4,5);s.add(l,model);
+ const size=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.position.z=dist*Math.max(1,.9/cam.aspect);cam.updateProjectionMatrix()};
+ size();addEventListener('resize',size);
+ let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(el);
+ const t0=performance.now();
+ (function loop(now){if(vis){animate(Math.max(0,((now||t0)-t0)/1000));r.render(s,cam)}requestAnimationFrame(loop)})();
+}
+
+// ножницы: две половинки вращаются вокруг винта
+const sc=new T.Group();
+const halves=[1,-1].map(k=>{const h=new T.Group();
+ const blade=extrude([[-.17*k,-.2],[-.14*k,1.2,0,2.5],[.14*k,1,.17*k,-.2]],steel);
+ const arm=extrude([[-.14*k,0],[.14*k,0],[.68*k,-1.15],[.45*k,-1.25]],steel);
+ const ring=new T.Mesh(new T.TorusGeometry(.42,.11,20,48),gold);ring.position.set(.68*k,-1.6,0);ring.scale.y=1.15;
+ h.add(blade,arm,ring);h.position.z=.08*k;sc.add(h);return h});
+const screw=new T.Mesh(new T.CylinderGeometry(.13,.13,.5,32),gold);screw.rotation.x=Math.PI/2;sc.add(screw);
+// один щелчок, затем ножницы падают и ведут к услугам
+const hero=$('scissors');hero.style.cssText='position:relative;z-index:3;pointer-events:none';
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+let auto=scrollY<10;
+['wheel','touchstart','pointerdown','keydown'].forEach(n=>addEventListener(n,()=>auto=false,{passive:true}));
+scene('scissors',sc,8.5,t=>{
+ // раскрыты, один резкий щелчок на 2.2 с, потом чуть приоткрываются
+ let a=.58;
+ if(t>2.2)a=.03+.55*Math.max(0,1-(t-2.2)/.14);
+ if(t>2.7)a=.03+.17*Math.min(1,(t-2.7)/1.5);
+ halves[0].rotation.z=a;halves[1].rotation.z=-a;
+ const e=1-Math.pow(1-Math.min(t/1.8,1),3),target=$('services').offsetTop;
+ if(auto&&t>3.1){const q=Math.min((t-3.1)/6,1);scrollTo({top:target*ease(q),behavior:'instant'});if(q===1)auto=false}
+ // положение зависит от прокрутки: ножницы опускаются вместе с экраном
+ const f=Math.min(1,Math.max(0,scrollY/target));
+ hero.style.transform=`translateY(${f*(target+innerHeight*.12)}px)`;
+ hero.style.opacity=1-Math.max(0,f-.8)*4;
+ sc.scale.setScalar((2.2-1.2*e)*(1-.45*f));
+ sc.rotation.set(Math.sin(t*.7)*.12,(1-e)*6.28+Math.sin(t*.8)*.25+f*6.28,-.5*e*(1-f)+Math.PI*ease(f)+Math.sin(t*1.5)*.12*f);
+});
+
+// опасная бритва
+const rz=new T.Group(),bl=new T.Group();
+bl.add(extrude([[0,-.12],[.5,-.18],[.8,-.45],[2.3,-.45],[2.55,-.1,2.3,.25],[.5,.15],[0,.12]],steel,.07));
+const handle=extrude([[-.2,-.2],[1.2,-.38,2.4,-.2],[2.75,0,2.4,.15],[1.2,-.02,-.2,.2],[-.35,0,-.2,-.2]],dark,.2);
+const pin=new T.Mesh(new T.CylinderGeometry(.08,.08,.45,24),gold);pin.rotation.x=Math.PI/2;
+bl.position.z=.02;rz.add(handle,bl,pin);
+const spin=new T.Group();rz.position.x=-.9;spin.add(rz);
+scene('razor',spin,8,t=>{
+ bl.rotation.z=1.6-1.45*Math.cos(t*2);
+ spin.rotation.set(Math.sin(t*1.2)*.35,t*1.1,.3+Math.sin(t*2)*.15);
+ spin.position.y=Math.sin(t*2)*.15;
+});
+// фон: летающие предметы салона и золотая пыль
+const pink=mat(0xd9648f,.25),violet=mat(0x8d6ad6,.2);
+const M=(geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);return o};
+const cyl=(a,b,h,m,x,y)=>M(new T.CylinderGeometry(a,b,h,32),m,x,y);
+const box=(w,h,d,m,x,y)=>M(new T.BoxGeometry(w,h,d),m,x,y);
+const G=(...c)=>{const g=new T.Group();g.add(...c);return g};
+const comb=G(box(2.4,.35,.12,gold,0,.3));
+for(let i=0;i<22;i++)comb.add(box(.05,.6,.08,gold,-1.12+i*.107,-.15));
+const lipstick=G(cyl(.38,.38,1,dark,0,-.6),cyl(.32,.32,.35,gold,0,.07),cyl(.14,.26,.7,pink,0,.58));
+const body=cyl(.5,.4,1.5,violet,0,.3);body.rotation.z=Math.PI/2;
+const nozzle=cyl(.32,.4,.45,dark,-.95,.3);nozzle.rotation.z=Math.PI/2;
+const grip=box(.34,1.1,.3,dark,.35,-.45);grip.rotation.z=.25;
+const dryer=G(body,nozzle,grip,M(new T.TorusGeometry(.5,.07,16,40),gold,.75,.3));dryer.children[3].rotation.y=Math.PI/2;
+const mirror=G(M(new T.TorusGeometry(.7,.1,20,60),gold,0,.4),M(new T.CircleGeometry(.68,48),steel,0,.4),cyl(.09,.13,1.1,gold,0,-.85));
+const polish=G(M(new T.SphereGeometry(.5,32,24),pink,0,-.3),cyl(.18,.18,.2,gold,0,.25),cyl(.16,.2,.75,dark,0,.7));
+const world=new T.Group();
+// [модель, x, y, z, размер]
+const items=[[comb,-4.6,2.3,-1,.8],[lipstick,4.5,2,0,.85],[dryer,-4.4,-2,-.5,.85],[mirror,4.6,-1.8,-1,.8],[polish,2.8,3.4,-4,.9],
+ [sc.clone(),-2.6,3.6,-5,.45],[comb.clone(),2.4,-3.4,-4,.7],[lipstick.clone(),-6,.3,-4,.8]];
+for(let i=0;i<6;i++)items.push([M(new T.TorusGeometry(.5,.05,12,48),i%2?gold:violet),Math.sin(i*2.4)*7,Math.cos(i*1.7)*4,-5,.6+i%3*.3]);
+items.forEach(([o,x,y,z,k])=>{o.scale.setScalar(k);world.add(o)});
+const pts=[];for(let i=0;i<900;i++)pts.push((Math.random()-.5)*22,(Math.random()-.5)*16,-Math.random()*10);
+const dg=new T.BufferGeometry();dg.setAttribute('position',new T.Float32BufferAttribute(pts,3));
+const dust=new T.Points(dg,new T.PointsMaterial({color:0xf0d6a4,size:.045,transparent:true,opacity:.8}));
+const l1=new T.PointLight(0xff5c9d,1.2,20),l2=new T.PointLight(0x7a6cff,1.2,20);l1.position.set(-5,2,3);l2.position.set(5,-2,3);
+world.add(dust,l1,l2);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+scene('bg',world,10,t=>{
+ const narrow=Math.min(1,innerWidth/innerHeight),sy=scrollY*.002;
+ items.forEach(([o,x,y,z],i)=>{
+  const yy=((y+sy*(1-z*.15)+Math.sin(t+i)*.35+5)%10+10)%10-5;
+  o.position.set(x*(.35+.65*narrow),yy,z);
+  o.rotation.set(Math.sin(t*.7+i)*.6,t*(.4+i%4*.15)+i,Math.sin(t*.5+i*2)*.5);
+ });
+ dust.rotation.z=t*.02;dust.position.y=Math.sin(t*.3)*.5;
+ world.rotation.y=mx*.25;world.rotation.x=my*.15;
+});
+}
+try{start()}catch(e){document.querySelectorAll('.stage').forEach(s=>s.style.display='none')}
+</script>
+</body>
+</html>
